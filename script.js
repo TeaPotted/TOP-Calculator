@@ -67,3 +67,22 @@ numButtons.forEach(numBtn => {
   // when a number button is clicked, display the clicked number
   numBtn.addEventListener("click",() => results(numBtn.textContent));
 });
+
+// create a function that calculates the result
+function calculateResult() {
+  // if firstNumber or secondNumber is empty
+  if (firstNumber === null || secondNumber === null) {
+    return null;
+  }
+  
+  const num1 = Number(firstNumber); // convert firstNumber to a Number
+  const num2 = Number(secondNumber); // convert secondNumber to a Number
+
+  // if num1 or num2 is not a number
+  if (isNaN(num1) || isNaN(num2)) {
+    return null;
+  }
+
+  // else return operate(num1, num2, operator)
+  return operate(num1, num2, operator);
+}
