@@ -86,3 +86,31 @@ function calculateResult() {
   // else return operate(num1, num2, operator)
   return operate(num1, num2, operator);
 }
+
+// create a function that sets the value of operator
+function setOperator(op) {
+
+  // if the firstNumber is NOT empty AND if operator IS empty
+  if (firstNumber !== null && operator === null) {
+    operator = op; // operator will be the clicked operator
+    displayEl.append(op) // show the operator
+
+  // if secondNumber is NOT empty AND operator is not empty
+  } else if (secondNumber !== null && operator !== null) {
+
+    const result = calculateResult(); // result will be the the calculated numbers
+    
+    // if result is not empty
+    if (result !== null) {
+      displayEl.innerHTML = result + op; // change the display to be result + the clicked operator
+      firstNumber = result; // firstNumber is now the previous calculated result
+      secondNumber = null; // make secondNumber empty
+      operator = op; // set the operator to the clicked operator
+    }
+    
+    // if firstNumber is NOT empty and there is already an operator
+  } else if (firstNumber !== null && operator !== null && secondNumber === null) {
+    operator = op; // change the operator to the clicked operator
+    displayEl.textContent = firstNumber + op; // change the operator with the new one in the display
+  }
+}
