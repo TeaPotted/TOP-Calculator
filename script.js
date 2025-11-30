@@ -7,6 +7,8 @@ let operator = null;  // empty string
 const displayEl = document.querySelector("div.result");
 // get all the number buttons and the "." button
 const numButtons = document.querySelectorAll("button.digit");
+// get all the operator buttons
+const operatorButtons = document.querySelectorAll("button.operator");
 
 // create functions for adding, subtracting, multiplying and dividing
 const calculate = {
@@ -114,3 +116,8 @@ function setOperator(op) {
     displayEl.textContent = firstNumber + op; // change the operator with the new one in the display
   }
 }
+
+// call setOperator() whenever an operator button is clicked
+operatorButtons.forEach(opBtn => {
+    opBtn.addEventListener("click", () => setOperator(`${opBtn.textContent}`));
+})
