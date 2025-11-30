@@ -10,3 +10,24 @@ const calculate = {
   multiply: function(number1, number2) {return number1 * number2}, // multiplies nnum1 and num2
   divide: function(number1, number2) {return number1 / number2} // divides num1 by num2
 };
+
+// Create a new function that takes an operator and two numbers and then calls one of the above functions on the numbers
+function operate(number1, number2, op) {
+  switch (op) { // if operator ...
+    // is "+":
+    case "+":
+      return calculate.add(number1, number2); // number1 + number2
+    
+    // is "-"
+    case "-":
+      return calculate.subtract(number1, number2) // number1 - number2
+    
+    // is "*"
+    case "*":
+      return calculate.multiply(number1, number2); // number1 * number2
+
+    // is "/"
+    case "/":
+      return calculate.divide(number1, number2); // number1 / number2
+  }
+};
