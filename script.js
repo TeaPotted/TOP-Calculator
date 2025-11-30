@@ -3,6 +3,9 @@ let firstNumber = null; // empty string
 let secondNumber = null; // empty string
 let operator = null;  // empty string
 
+// get the calculator result display
+const displayEl = document.querySelector("div.result");
+
 // create functions for adding, subtracting, multiplying and dividing
 const calculate = {
   add: function(number1, number2) {return number1 + number2}, // adds num1 and num2
@@ -29,5 +32,30 @@ function operate(number1, number2, op) {
     // is "/"
     case "/":
       return calculate.divide(number1, number2); // number1 / number2
+  }
+};
+
+// Create the function that populates the display when you click the digit buttons and '.' button
+function results(input) {
+  displayEl.append(input); // display the number that was clicked
+  const inputAsString = `${input}`; // convert to a string
+
+  // if operator is empty
+  if (operator === null) { 
+    // If operator is null, update firstNumber
+    if (firstNumber === null) {
+      firstNumber = inputAsString; // firstNumber will be the number that was clicked
+    } else {
+      firstNumber += inputAsString; // add the input to firstNumber
+    }
+    
+  // else operator is not empty
+  } else {
+    // if secondNumber is empty
+    if (secondNumber === null) {
+      secondNumber = inputAsString; // secondNumber will be the input
+    } else {
+      secondNumber += inputAsString; // add the input to secondNumber
+    }
   }
 };
