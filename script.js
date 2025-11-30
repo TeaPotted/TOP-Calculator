@@ -5,6 +5,8 @@ let operator = null;  // empty string
 
 // get the calculator result display
 const displayEl = document.querySelector("div.result");
+// get all the number buttons and the "." button
+const numButtons = document.querySelectorAll("button.digit");
 
 // create functions for adding, subtracting, multiplying and dividing
 const calculate = {
@@ -59,3 +61,9 @@ function results(input) {
     }
   }
 };
+
+// call results() whenever a numButton is clicked 
+numButtons.forEach(numBtn => {
+  // when a number button is clicked, display the clicked number
+  numBtn.addEventListener("click",() => results(numBtn.textContent));
+});
