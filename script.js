@@ -139,3 +139,12 @@ function enterButton() {
 
 // get the "=" button and make it call enterButton() when clicked
 document.querySelector("button#equal").addEventListener("click", enterButton);
+
+// create a function that clears the display and resets both of the numbers and operator
+function clearResults() {
+  displayEl.innerHTML = ""; // clear the display 
+  // reset all numbers and the operator
+  firstNumber = null;
+  secondNumber = null;
+  operator = null;
+}
