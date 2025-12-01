@@ -136,3 +136,6 @@ function enterButton() {
   secondNumber = null;
   operator = null;
 }
+
+// get the "=" button and make it call enterButton() when clicked
+document.querySelector("button#equal").addEventListener("click", enterButton);
