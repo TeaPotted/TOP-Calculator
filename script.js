@@ -148,3 +148,6 @@ function clearResults() {
   secondNumber = null;
   operator = null;
 }
+
+// get the "AC" button and call clearResults() when it is clicked
+document.querySelector("button.clearBtn").addEventListener("click", () => clearResults());
