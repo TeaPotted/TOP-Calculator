@@ -121,3 +121,18 @@ function setOperator(op) {
 operatorButtons.forEach(opBtn => {
     opBtn.addEventListener("click", () => setOperator(`${opBtn.textContent}`));
 })
+
+// create a function that calculates the result and updates the display
+function enterButton() {
+  const result = calculateResult(); // calculate the result
+
+  // if result is not empty
+  if (result !== null) {
+    displayEl.innerHTML = result; // update the display to be the result
+    firstNumber = `${result}`; // set firstNumber to the result and convert it to a string
+  }
+
+  // Reset secondNumber and operator
+  secondNumber = null;
+  operator = null;
+}
