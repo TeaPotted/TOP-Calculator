@@ -3,6 +3,9 @@ let firstNumber = null; // empty string
 let secondNumber = null; // empty string
 let operator = null;  // empty string
 
+// create a variable that will hold a negative symbol for the firstNumber
+let negativeSymbol = ""
+
 // get the calculator result display
 const displayEl = document.querySelector("div.result");
 // get all the number buttons and the "." button
@@ -76,6 +79,9 @@ function calculateResult() {
   if (firstNumber === null || secondNumber === null) {
     return null;
   }
+
+  firstNumber = negativeSymbol += firstNumber; // add negativeSymbol to firstNumber
+  negativeSymbol = "" // reset negativeSymbol
   
   const num1 = Number(firstNumber); // convert firstNumber to a Number
   const num2 = Number(secondNumber); // convert secondNumber to a Number
@@ -91,6 +97,12 @@ function calculateResult() {
 
 // create a function that sets the value of operator
 function setOperator(op) {
+
+  // check if operator is "-" and both negativeSymbol and firstNumber is empty
+  if (op === "-" && negativeSymbol === "" && firstNumber === null){
+    displayEl.append(op); // show the display operator
+    negativeSymbol = op; // update negativeSymbol to be "-"
+  }
 
   // if the firstNumber is NOT empty AND if operator IS empty
   if (firstNumber !== null && operator === null) {
