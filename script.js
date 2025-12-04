@@ -44,6 +44,11 @@ function operate(number1, number2, op) {
 
 // Create the function that populates the display when you click the digit buttons and '.' button
 function results(input) {
+  // if firstNumber already includes "." and the input is "." and the operator is empty change nothing
+  if (firstNumber && `${firstNumber}`.includes(".") && input === "." && !operator) { return };
+
+  // if secondNumber already includes "." and the input is "." and the operator is empty change nothing
+  if (secondNumber && secondNumber.includes(".") && input === ".") { return };
   displayEl.append(input); // display the number that was clicked
   const inputAsString = `${input}`; // convert to a string
 
