@@ -38,6 +38,11 @@ function operate(number1, number2, op) {
 
     // is "/"
     case "/":
+      // if second number is a zero
+      if (number2 === 0) {
+        return "can't divide by zero :p" // return a message
+      }
+
       return calculate.divide(number1, number2); // number1 / number2
   }
 };
@@ -49,6 +54,10 @@ function results(input) {
 
   // if secondNumber already includes "." and the input is "." and the operator is empty change nothing
   if (secondNumber && secondNumber.includes(".") && input === ".") { return };
+
+  // if firstNumber is not a number, do nothing
+  if(firstNumber === "can't divide by zero :p") {return};
+  
   displayEl.append(input); // display the number that was clicked
   const inputAsString = `${input}`; // convert to a string
 
@@ -109,6 +118,9 @@ function setOperator(op) {
     negativeSymbol = op; // update negativeSymbol to be "-"
   }
 
+  // if firstNumber is not a number, do nothing
+  if (isNaN(firstNumber)) { return };
+
   // if the firstNumber is NOT empty AND if operator IS empty
   if (firstNumber !== null && operator === null) {
     operator = op; // operator will be the clicked operator
@@ -118,6 +130,13 @@ function setOperator(op) {
   } else if (secondNumber !== null && operator !== null) {
 
     const result = calculateResult(); // result will be the the calculated numbers
+
+    // if result is not a number don't do anything
+    if (result === "can't divide by zero :p") {
+      displayEl.textContent = result; // show the result
+      firstNumber = result; // set firstNumber to result
+      return; // exit the function
+    };
     
     // if result is not empty
     if (result !== null) {
