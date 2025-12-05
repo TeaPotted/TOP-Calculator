@@ -5,7 +5,7 @@ body {
 /* calculator container */
 .calcContainer {
     font-family: arial;
-    width: 60%;
+    width: 50%;
     height: auto;
     box-shadow:  0.5em 0.5em 1.2em rgba(0, 0, 0, 0.2);
     position: absolute;
@@ -13,13 +13,6 @@ body {
     left: 50%;
     transform: translate(-50%, -50%);
     background: white;
-}
-
-/* 1st row */
-.resultContainer {
-    display: flex;
-    margin: 0;
-    padding: 0;
 }
 
 /* result display */
@@ -34,6 +27,20 @@ body {
     line-height: 50px;
 }
 
+/* row 1 buttons */
+.row1 {
+    display: flex;
+}
+
+.clearBtn {
+    border: 1px solid maroon;
+    background-color: brown;
+}
+
+.delete {
+    border: 1px solid cadetblue;
+    background-color:cornflowerblue
+}
 
 /* input buttons */
 .gridButtons{
@@ -59,17 +66,8 @@ button {
     border: 0;
 }
 
-/* AC button */
-.clearBtn {
-    background-color: orange;
-    border: 2px solid orange;
-    width: 25.5%;
-}
-
-/* operator buttons */
-button.math {
-    background-color: gray;
-    border: 2px solid gray;
+.row1 > button {
+    line-height: 3px;
 }
 
 button:hover {
