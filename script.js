@@ -187,3 +187,32 @@ function clearResults() {
 
 // get the "AC" button and call clearResults() when it is clicked
 document.querySelector("button.clearBtn").addEventListener("click", () => clearResults());
+
+// create a function that deletes the current character
+function deleteChar() {
+  displayEl.textContent = displayEl.textContent.slice(0, -1); // remove the last character
+
+  // if negativeSymbol isn't empty and firstNumber, operator and secondNumber are empty
+  if (negativeSymbol !== "" && !firstNumber && !operator && !secondNumber) {
+    negativeSymbol = negativeSymbol.slice(0, -1); // remove the negativeSymbol
+  }
+
+  // if firstNumber isn't empty and both operator and secondNumber are empty
+  if (firstNumber !== null && !operator && !secondNumber) {
+    // if firstNumber is only one character long, set it to null. else just remove the last character
+    if (firstNumber.slice(0, -1) === "") firstNumber = null;
+    else firstNumber = firstNumber.slice(0, -1); // remove the last character in firstNumbe
+  }
+
+  // if firstNumber and operator isn't empty, and secondNumber is empty
+  if (firstNumber !== null && operator !== null && !secondNumber) {
+    operator = null; // set operator to null
+  }
+
+  // if firstNumber, operator and secondNumber are'nt empty
+  if (firstNumber !== null & operator !== null && secondNumber !== null) {
+    // if secondNumber is only one character long, set it to null. else just remove the last character
+    if (secondNumber.slice(0, -1) === "") secondNumber = null;
+    else secondNumber = secondNumber.slice(0, -1);
+  }
+}
