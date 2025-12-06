@@ -216,3 +216,6 @@ function deleteChar() {
     else secondNumber = secondNumber.slice(0, -1);
   }
 }
+
+// get the "DEL" button and make it call deleteChar() when clicked
+document.querySelector("button.delete").addEventListener("click", deleteChar);
