@@ -162,6 +162,9 @@ operatorButtons.forEach(opBtn => {
 function enterButton() {
   const result = calculateResult(); // calculate the result
 
+  // if secondNumber is empty, do nothing
+  if (secondNumber === null) return;
+
   // if result is not empty
   if (result !== null) {
     displayEl.innerHTML = result; // update the display to be the result
