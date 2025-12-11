@@ -207,3 +207,37 @@ function deleteChar() {
 
 // get the "DEL" button and make it call deleteChar() when clicked
 document.querySelector("button.delete").addEventListener("click", deleteChar);
+
+// add keyboard support
+window.addEventListener("keydown", function(e) {
+  switch (true) {
+    // if key is a number or "."
+    case (!isNaN(e.key) || e.key === "."):
+      results(e.key); // call results with the key's value
+      break;
+
+    // if key is a operator
+    case ("+-/*".includes(e.key)):
+      setOperator(e.key); // call setOperator with the key's value
+      break;
+
+    // if key is backspace
+    case (e.key === "Backspace"):
+      deleteChar(); // call deleteChar
+      break;
+    
+    // if key is Enter or "="
+    case (e.key === "Enter" || e.key === "="):
+      enterButton(); // call enterButton
+      break;
+
+    // if key is Escape or "c"
+    case (e.key === "Escape" || e.key === "c"):
+      clearResults(); // call clearResults
+      break;
+
+    // if any other key, do nothing
+    default:
+      break;
+  }
+});
