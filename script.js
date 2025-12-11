@@ -1,7 +1,7 @@
 // Create three variables, one for each part of the operation
-let firstNumber = null; // empty string
-let secondNumber = null; // empty string
-let operator = null;  // empty string
+let firstNumber = ""; // empty string
+let secondNumber = ""; // empty string
+let operator = "";  // empty string
 
 // create a variable that will hold a negative symbol for the firstNumber
 let negativeSymbol = ""
@@ -52,8 +52,8 @@ function results(input) {
   // if firstNumber already includes "." and the input is "." and the operator is empty change nothing
   if (firstNumber && `${firstNumber}`.includes(".") && input === "." && !operator) { return };
 
-  // if secondNumber already includes "." and the input is "." and the operator is empty change nothing
-  if (secondNumber && secondNumber.includes(".") && input === ".") { return };
+  // if secondNumber already includes "." and the input is ".", change nothing
+  if (secondNumber.includes(".") && input === ".") { return };
 
   // if firstNumber is not a number, do nothing
   if(firstNumber === "can't divide by zero :p") {return};
@@ -61,24 +61,10 @@ function results(input) {
   displayEl.append(input); // display the number that was clicked
   const inputAsString = `${input}`; // convert to a string
 
-  // if operator is empty
-  if (operator === null) { 
-    // If operator is null, update firstNumber
-    if (firstNumber === null) {
-      firstNumber = inputAsString; // firstNumber will be the number that was clicked
-    } else {
-      firstNumber += inputAsString; // add the input to firstNumber
-    }
-    
-  // else operator is not empty
-  } else {
-    // if secondNumber is empty
-    if (secondNumber === null) {
-      secondNumber = inputAsString; // secondNumber will be the input
-    } else {
-      secondNumber += inputAsString; // add the input to secondNumber
-    }
-  }
+  // if operator is empty, update firstNumber by adding the input to it
+  if (operator === "") { firstNumber += inputAsString} 
+  // else operator is not empty, update secondNumber by adding the input to it;
+  else { secondNumber += inputAsString }
 };
 
 // call results() whenever a numButton is clicked 
@@ -90,8 +76,8 @@ numButtons.forEach(numBtn => {
 // create a function that calculates the result
 function calculateResult() {
   // if firstNumber or secondNumber is empty
-  if (firstNumber === null || secondNumber === null) {
-    return null;
+  if (firstNumber === "" || secondNumber === "") {
+    return;
   }
 
   firstNumber = negativeSymbol += firstNumber; // add negativeSymbol to firstNumber
@@ -102,32 +88,29 @@ function calculateResult() {
 
   // if num1 or num2 is not a number
   if (isNaN(num1) || isNaN(num2)) {
-    return null;
+    return "";
   }
 
-  // else return operate(num1, num2, operator)
-  return operate(num1, num2, operator);
+  // else return the value of operate(num1, num2, operator) as a string
+  return `${operate(num1, num2, operator)}`;
 }
 
 // create a function that sets the value of operator
 function setOperator(op) {
 
   // check if operator is "-" and both negativeSymbol and firstNumber is empty
-  if (op === "-" && negativeSymbol === "" && firstNumber === null){
+  if (op === "-" && negativeSymbol === "" && firstNumber === ""){
     displayEl.append(op); // show the display operator
     negativeSymbol = op; // update negativeSymbol to be "-"
   }
 
-  // if firstNumber is not a number, do nothing
-  if (isNaN(firstNumber)) { return };
-
-  // if the firstNumber is NOT empty AND if operator IS empty
-  if (firstNumber !== null && operator === null) {
+  // if the firstNumber IS a number and firstNumber is NOT empty AND if operator IS empty
+  if (!isNaN(firstNumber) && firstNumber !== "" && operator === "") {
     operator = op; // operator will be the clicked operator
     displayEl.append(op) // show the operator
 
   // if secondNumber is NOT empty AND operator is not empty
-  } else if (secondNumber !== null && operator !== null) {
+  } else if (secondNumber !== "" && operator !== "") {
 
     const result = calculateResult(); // result will be the the calculated numbers
 
@@ -139,15 +122,15 @@ function setOperator(op) {
     };
     
     // if result is not empty
-    if (result !== null) {
+    if (result !== "") {
       displayEl.innerHTML = result + op; // change the display to be result + the clicked operator
       firstNumber = result; // firstNumber is now the previous calculated result
-      secondNumber = null; // make secondNumber empty
+      secondNumber = ""; // make secondNumber empty
       operator = op; // set the operator to the clicked operator
     }
     
     // if firstNumber is NOT empty and there is already an operator
-  } else if (firstNumber !== null && operator !== null && secondNumber === null) {
+  } else if (firstNumber !== "" && operator !== "" && secondNumber === "") {
     operator = op; // change the operator to the clicked operator
     displayEl.textContent = firstNumber + op; // change the operator with the new one in the display
   }
@@ -163,17 +146,17 @@ function enterButton() {
   const result = calculateResult(); // calculate the result
 
   // if secondNumber is empty, do nothing
-  if (secondNumber === null) return;
+  if (secondNumber === "") return;
 
   // if result is not empty
-  if (result !== null) {
+  if (result !== "") {
     displayEl.innerHTML = result; // update the display to be the result
     firstNumber = `${result}`; // set firstNumber to the result and convert it to a string
   }
 
   // Reset secondNumber and operator
-  secondNumber = null;
-  operator = null;
+  secondNumber = "";
+  operator = "";
 }
 
 // get the "=" button and make it call enterButton() when clicked
@@ -182,10 +165,11 @@ document.querySelector("button#equal").addEventListener("click", enterButton);
 // create a function that clears the display and resets both of the numbers and operator
 function clearResults() {
   displayEl.innerHTML = ""; // clear the display 
-  // reset all numbers and the operator
-  firstNumber = null;
-  secondNumber = null;
-  operator = null;
+  // reset all numbers, operator and negativeSymbol
+  firstNumber = "";
+  secondNumber = "";
+  operator = "";
+  negativeSymbol = "";
 }
 
 // get the "AC" button and call clearResults() when it is clicked
@@ -193,6 +177,9 @@ document.querySelector("button.clearBtn").addEventListener("click", () => clearR
 
 // create a function that deletes the current character
 function deleteChar() {
+  // if display is a message, do nothing
+  if (displayEl.textContent === "can't divide by zero :p") return;
+
   displayEl.textContent = displayEl.textContent.slice(0, -1); // remove the last character
 
   // if negativeSymbol isn't empty and firstNumber, operator and secondNumber are empty
@@ -201,22 +188,20 @@ function deleteChar() {
   }
 
   // if firstNumber isn't empty and both operator and secondNumber are empty
-  if (firstNumber !== null && !operator && !secondNumber) {
-    // if firstNumber is only one character long, set it to null. else just remove the last character
-    if (firstNumber.slice(0, -1) === "") firstNumber = null;
-    else firstNumber = firstNumber.slice(0, -1); // remove the last character in firstNumbe
+  if (firstNumber !== "" && !operator && !secondNumber) {
+    // remove the last character of firstNumber
+    firstNumber = firstNumber.slice(0, -1);
   }
 
   // if firstNumber and operator isn't empty, and secondNumber is empty
-  if (firstNumber !== null && operator !== null && !secondNumber) {
-    operator = null; // set operator to null
+  if (firstNumber !== "" && operator !== "" && !secondNumber) {
+    operator = ""; // set operator to empty
   }
 
   // if firstNumber, operator and secondNumber are'nt empty
-  if (firstNumber !== null & operator !== null && secondNumber !== null) {
-    // if secondNumber is only one character long, set it to null. else just remove the last character
-    if (secondNumber.slice(0, -1) === "") secondNumber = null;
-    else secondNumber = secondNumber.slice(0, -1);
+  if (firstNumber !== "" & operator !== "" && secondNumber !== "") {
+    // remove the last character of secondNumber
+    secondNumber = secondNumber.slice(0, -1);
   }
 }
 
